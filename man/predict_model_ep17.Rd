@@ -19,7 +19,7 @@ predict_model_ep17(
 
 \item{newdata}{(numeric) vector of data points at which prediction shall be made}
 
-\item{alpha}{(numeric) value defining the 100(1-alpha)\% confidence interval for
+\item{alpha}{(numeric) value defining the 100(1-alpha) percent confidence interval for
 predictions}
 
 \item{ci.type}{(character) string specifying on which scale prediction shall be made}
@@ -35,4 +35,14 @@ This is a helper function not intented to be used directly.
 }
 \author{
 Andre Schuetzenmeister \email{andre.schuetzenmeister@roche.com}
+}
+\keyword{internal}
+\meta{
+Id: FUN419
+
+Compliance Risk: low
+
+Implementation Complexity: low
+
+Test Scope: low
 }

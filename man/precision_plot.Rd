@@ -32,13 +32,13 @@ precision_plot(
 
 \item{model.no}{(integer) specifying the VFP-model to used}
 
-\item{cutoff}{(numeric) specifying one or two cutoff(s), the latter will 
+\item{cutoff}{(numeric) specifying one or two cutoff(s), the latter will
 implicitly define an equivical zone with implications on how
 'prob' will be interpreted (see 'prob' for details)}
 
 \item{prob}{(numeric) values 0 < x < 1 specifying coverage probability of
-an respecitive normal distribution at cutoff, in case of two 
-cutoffs all elements of 'prob' < 0.5 will be evaluated in 
+an respecitive normal distribution at cutoff, in case of two
+cutoffs all elements of 'prob' < 0.5 will be evaluated in
 regard to cutoff 1, and all 'prob' > 0.5 in regard to cutoff 2}
 
 \item{col}{(character) strings specifying colors of the different distributions,
@@ -60,7 +60,7 @@ to omit.}
 \code{\link{mtext}} for specifying the Y-axis label of the plot}
 
 \item{HRLine}{(list) specifying all parameters applicable in \code{\link{lines}}
-of the line representing the hit rate developing from 0\% to 100\%}
+of the line representing the hit rate developing from 0 percent to 100 percent}
 
 \item{Legend}{(logical) TRUE = a legend is added to the plot}
 
@@ -74,7 +74,7 @@ to automatically determining appropriate numbers per histogram (default)}
 
 \item{alpha}{(numeric) value 0<=x<=1 specifying the level of transparency of histograms}
 
-\item{alpha2}{(numeric) similar to 'alpha' referring to the coverage probability, i.e. 
+\item{alpha2}{(numeric) similar to 'alpha' referring to the coverage probability, i.e.
 setting it to a value < 0 will highlight coverage probabilities in histograms}
 
 \item{xlim}{(numeric) plotting limits in X-direction}
@@ -88,7 +88,7 @@ distribution}
 \description{
 This function visualizes what is described in the CLSI EP12 guideline
 for qualitative test with internal continuous response (ICR). The hit rate,
-i.e. the number of measurements deemed to have a certain condition. 
+i.e. the number of measurements deemed to have a certain condition.
 The C5 and C95 concentrations will be derived per default by this function
 but it can be set to any set of hit rates.
 The histograms representing normal distribution of imprecisions at specific
@@ -101,29 +101,44 @@ the plot will not be equal to 1.
 library(VCA)
 data(VCAdata1)
 # perform VCA-anaylsis
-lst <- anovaVCA(y~(device+lot)/day/run, VCAdata1, by="sample")
+lst <- anovaVCA(y ~ (device + lot) / day / run, VCAdata1, by = "sample")
 # transform list of VCA-objects into required matrix
-mat <- get_mat(lst)		# automatically selects "total"
+mat <- get_mat(lst) # automatically selects "total"
 mat
 # fit all models batch-wise, the best fitting will be used automatically
-res <- fit_vfp(model.no=1:9, Data=mat)
+res <- fit_vfp(model.no = 1:9, Data = mat)
 # plot hit and visualize imprecision usign default settings
-precision_plot(res, cutoff=20)
+precision_plot(res, cutoff = 20)
 # without normal distribution at cutoff do
-precision_plot(res, cutoff=20, prob=c(.05, .95), col=c("blue", "red"))
-# highlight the proportion > cutoff (hit rate) more 
-precision_plot(res, cutoff=20, prob=c(.05, .95), col=c("blue", "red"), alpha2=.5)
+precision_plot(res, cutoff = 20, prob = c(.05, .95), col = c("blue", "red"))
+# highlight the proportion > cutoff (hit rate) more
+precision_plot(res, cutoff = 20, prob = c(.05, .95), col = c("blue", "red"), alpha2 = .5)
 # plot with legend
-precision_plot(res, cutoff=20, prob=c(.05, .95), col=c("blue", "red"), alpha2=.5, Legend=TRUE)
+precision_plot(
+  res,
+  cutoff = 20, prob = c(.05, .95),
+  col = c("blue", "red"), alpha2 = .5, Legend = TRUE
+)
 # use different probabilities and colors
-precision_plot(res, cutoff=20, prob=c(.05, .95), col="black", alpha2=.3)
+precision_plot(res, cutoff = 20, prob = c(.05, .95), col = "black", alpha2 = .3)
 
 # now using two cutoffs, i.e. with equivocal zone
-precision_plot(	res, cutoff=c(17, 19), prob=c(.05, .95), col=c("mediumblue", "red3"), 
-					alpha2=.5, HRLine=list(col=c("mediumblue", "red3")))
+precision_plot(res,
+  cutoff = c(17, 19), prob = c(.05, .95), col = c("mediumblue", "red3"),
+  alpha2 = .5, HRLine = list(col = c("mediumblue", "red3"))
+)
 }
 
 }
 \author{
 Andre Schuetzenmeister \email{andre.schuetzenmeister@roche.com}
+}
+\meta{
+Id: FUN203
+
+Compliance Risk: low
+
+Implementation Complexity: medium
+
+Test Scope: medium
 }

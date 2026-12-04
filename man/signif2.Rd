@@ -19,8 +19,9 @@ a numeric value will be returned}
 \item{...}{additional parameters}
 }
 \value{
-number with 'digits' significant digits, if 'as.char=TRUE' "character" objects will be
-			returned otherwise objects of mode "numeric"
+\if{html}{\out{<div class="sourceCode">}}\preformatted{number with 'digits' significant digits, if 'as.char=TRUE' "character" objects will be
+		returned otherwise objects of mode "numeric"
+}\if{html}{\out{</div>}}
 }
 \description{
 This function adapts base-function \code{\link{signif}}
@@ -33,16 +34,27 @@ NA, and NaN the same value will be returned.
 identical(signif2(1.23456, 4), "1.235")
 identical(signif2(-1.23456, 4), "-1.235")
 identical(signif2(0.123456, 5), "0.12346")
-identical(signif2(-12.5678, digits=2), "-13")
-identical(signif2(0.490021, digits=4), "0.4900") 
-identical(signif2(c(1.203, 4.56), digits=3, as.char=FALSE), c(1.20, 4.56))
-identical(signif2(c(1.203, 4.56), digits=3, as.char=TRUE), c("1.20", "4.56"))
+identical(signif2(-12.5678, digits = 2), "-13")
+identical(signif2(0.490021, digits = 4), "0.4900")
+identical(signif2(c(1.203, 4.56), digits = 3, as.char = FALSE), c(1.20, 4.56))
+identical(signif2(c(1.203, 4.56), digits = 3, as.char = TRUE), c("1.20", "4.56"))
 identical(signif2(0.003404, 3), "0.00340")
 identical(signif2(0.00034004, 4), "0.0003400")
 identical(signif2(12345.67, 4), "12346")
 identical(signif2(12345.67, 3), "12346")
 identical(signif2(123456, 3), "123456")
+
 }
 \author{
 Andre Schuetzenmeister \email{andre.schuetzenmeister@roche.com}
+}
+\keyword{internal}
+\meta{
+Id: FUN420
+
+Compliance Risk: low
+
+Implementation Complexity: low
+
+Test Scope: low
 }

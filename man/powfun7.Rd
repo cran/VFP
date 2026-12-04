@@ -12,3 +12,13 @@ powfun7(x)
 \description{
 Internal Function Model 7.
 }
+\keyword{internal}
+\meta{
+Id: FUN433
+
+Compliance Risk: low
+
+Implementation Complexity: low
+
+Test Scope: low
+}

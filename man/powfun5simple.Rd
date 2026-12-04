@@ -14,3 +14,13 @@ powfun5simple(x, K)
 \description{
 Internal Function Model 5.
 }
+\keyword{internal}
+\meta{
+Id: FUN430
+
+Compliance Risk: low
+
+Implementation Complexity: low
+
+Test Scope: low
+}

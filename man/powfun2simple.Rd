@@ -12,3 +12,13 @@ powfun2simple(x)
 \description{
 Internal Function Model 2.
 }
+\keyword{internal}
+\meta{
+Id: FUN424
+
+Compliance Risk: low
+
+Implementation Complexity: low
+
+Test Scope: low
+}

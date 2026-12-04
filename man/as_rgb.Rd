@@ -12,7 +12,7 @@ as_rgb(col = "black", alpha = 1)
 those colors can be used which are part of the set returned by function colors(). Defaults
 to "black".}
 
-\item{alpha}{(numeric) value specifying the transparency to be used, 0 = completely transparent, 
+\item{alpha}{(numeric) value specifying the transparency to be used, 0 = completely transparent,
 1 = opaque.}
 }
 \value{
@@ -21,17 +21,29 @@ RGB-code
 \description{
 Function takes the name of a color and converts it into the rgb space. Parameter "alpha" allows
 to specify the transparency within [0,1], 0 meaning completey transparent and 1 meaning completey
-opaque. If an RGB-code is provided and alpha != 1, the RGB-code of the transparency adapted color 
+opaque. If an RGB-code is provided and alpha != 1, the RGB-code of the transparency adapted color
 will be returned.
 }
 \examples{
 # convert character string representing a color to RGB-code
-# using alpha-channel of .25 (75\\% transparent)
-as_rgb("red", alpha=.25)
+# using alpha-channel of .25 (75 percent transparent)
+as_rgb("red", alpha = .25)
 
 # same thing now using the RGB-code of red (alpha=1, i.e. as_rgb("red"))
-as_rgb("#FF0000FF", alpha=.25)
+as_rgb("#FF0000FF", alpha = .25)
+
+
 }
 \author{
 Andre Schuetzenmeister \email{andre.schuetzenmeister@roche.com}
+}
+\keyword{internal}
+\meta{
+Id: FUN423
+
+Compliance Risk: low
+
+Implementation Complexity: low
+
+Test Scope: low
 }

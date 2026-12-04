@@ -40,13 +40,13 @@
 
 \item{type}{(character) either "vc" to generate a plot on the original
 variance-scale or "cv" to plot it on the coefficient of variation
-scale, i.e. CV = 100*sqrt(VC)/Mean or "log" to plot after a variance 
+scale, i.e. CV = 100*sqrt(VC)/Mean or "log" to plot after a variance
 stabilizing transformation. The latter will not work if 'Prediction' is specified!.}
 
 \item{add}{(logical) TRUE = the current (im)precision profile is added to an existing plot,
 FALSE = a new plot will be generated}
 
-\item{alpha}{(numeric) value specifying the 100x(1-alpha)\% confidencen interval
+\item{alpha}{(numeric) value specifying the 100x(1-alpha) percent confidencen interval
 to be plotted around the function}
 
 \item{ci.col}{(character) string specifying a color used for the CI-region}
@@ -75,10 +75,10 @@ of the Y-axis}
 \item{Line}{(list) passed to function \code{\link{lines}} controlling the visual appearance
 of the line representing the fitted variance-function}
 
-\item{Points}{(list) passed to function \code{\link{points}} controlling how 
+\item{Points}{(list) passed to function \code{\link{points}} controlling how
 data used to fit a variance function shall be plotted}
 
-\item{Grid}{(list) passed to function \code{\link{add_grid}} controlling the appearance
+\item{Grid}{(list) passed to function \code{add_grid} controlling the appearance
 of a grid, set to NULL to omit}
 
 \item{Crit}{(list) passed to function \code{\link{legend}} per default used to present
@@ -101,11 +101,11 @@ additionally to arguments accepted by function 'lines', one can specify paramete
 'x.line' and 'y.line' used to indicated values at the respective axis in margin-lines see
 \code{\link{mtext}} for details; 'cex' and 'font' for specifying how these values are plotted.
 The same color as lines is used    per default but can be changed setting 'text.col'.
-Can also be (numeric) vector (not a list) which results in using default graphical settings. 
+Can also be (numeric) vector (not a list) which results in using default graphical settings.
 See also parameter Pred.CI.}
 
 \item{Pred.CI}{(list) with all parameters accepted by function \code{\link{rect}}; if not NULL,
-the 100x(1-alpha)\% CI of predicted values will be added as a semi-transparent rectangle
+the 100x(1-alpha) percent CI of predicted values will be added as a semi-transparent rectangle
 per default (see examples).}
 
 \item{Model}{(logical) TRUE = plots the fitted model as subtitle below the main title, FALSE = omits this}
@@ -115,7 +115,7 @@ deriving confidence intervals}
 
 \item{use.log}{(logical) TRUE = X- and Y-axis will be log-transformed}
 
-\item{Npred}{(integer) specifying the number of data points used to plot the fitted model, the larger the 
+\item{Npred}{(integer) specifying the number of data points used to plot the fitted model, the larger the
 smoother (maybe slower if too large)}
 
 \item{...}{additional parameters passed forward}
@@ -126,37 +126,41 @@ smoother (maybe slower if too large)}
 \description{
 Function takes an object of class 'VFP' and plots a fitted variance-function
 either on the original variance-scale ('type="vc"') or on the CV-scale ("cv").
-The corresponding 100x(1-alpha)\% confidencen interval around the variance-function
+The corresponding 100x(1-alpha) percent confidencen interval around the variance-function
 can be plotted either as lines ('ci.type="lines') or as per default as CI-band.
 }
 \examples{
 \donttest{
 library(VCA)
 data(VCAdata1)
-lst <- anovaVCA(y~(device+lot)/day/run, VCAdata1, by="sample")
-mat <- get_mat(lst)		# automatically selects "total"
+lst <- anovaVCA(y ~ (device + lot) / day / run, VCAdata1, by = "sample")
+mat <- get_mat(lst) # automatically selects "total"
 mat
 
-res <- fit_vfp(model.no=1:9, Data=mat)
+res <- fit_vfp(model.no = 1:9, Data = mat)
 plot(res)
-plot(res, type="cv")
-plot(res, type="cv", ci.type="lines", ci.col="red",
-		Grid=list(col="wheat"), Points=list(pch=2, lwd=2, col="black"))
+plot(res, type = "cv")
+plot(res,
+  type = "cv", ci.type = "lines", ci.col = "red",
+  Grid = list(col = "wheat"), Points = list(pch = 2, lwd = 2, col = "black")
+)
 
 # same for repeatability
 mat.err <- get_mat(lst, "error")
-res.err <- fit_vfp(1:9, Data=mat.err)
+res.err <- fit_vfp(1:9, Data = mat.err)
 plot(res.err)
 
 # add predictions to plot, e.g. functional sensitivity
-plot(res.err, type="cv", xlim=c(0, 4), Prediction=10)
+plot(res.err, type = "cv", xlim = c(0, 4), Prediction = 10)
 
 # variability at X-values are of interest
-plot(res.err, type="cv", xlim=c(0, 4), Prediction=list(x=0.5))
+plot(res.err, type = "cv", xlim = c(0, 4), Prediction = list(x = 0.5))
 
 # one can specify X- and Y-values in the "Prediction" list-argument
-plot(res.err, type="cv", xlim=c(0, 4), 
-		Prediction=list(x=c(0.25, 0.5), y=15))
+plot(res.err,
+  type = "cv", xlim = c(0, 4),
+  Prediction = list(x = c(0.25, 0.5), y = 15)
+)
 
 #######################################################################
 # another example using CA19_9 data from CLSI EP05-A3
@@ -164,10 +168,10 @@ plot(res.err, type="cv", xlim=c(0, 4),
 data(CA19_9)
 
 # fit reproducibility model to data
-fits.CA19_9 <- anovaVCA(result~site/day, CA19_9, by="sample")
+fits.CA19_9 <- anovaVCA(result ~ site / day, CA19_9, by = "sample")
 
 # fit within-laboratory-model treating site as fixed effect
-fits.ip.CA19_9 <- anovaMM(result~site/(day), CA19_9, by="sample")
+fits.ip.CA19_9 <- anovaMM(result ~ site / (day), CA19_9, by = "sample")
 
 # the variability "between-site" is not part of "total"
 fits.ip.CA19_9[[1]]
@@ -184,49 +188,71 @@ ip.CA19_9 <- get_mat(fits.ip.CA19_9, "total")
 
 # fit model (a+bX)^C (model 8) to all three matrices
 
-mod8.repro 	<- fit_vfp(repro.CA19_9, 8)
-mod8.ip		<- fit_vfp(ip.CA19_9, 8)
-mod8.rep		<- fit_vfp(rep.CA19_9, 8)
+mod8.repro <- fit_vfp(repro.CA19_9, 8)
+mod8.ip <- fit_vfp(ip.CA19_9, 8)
+mod8.rep <- fit_vfp(rep.CA19_9, 8)
 
 # plot reproducibility precision profile first
 # leave enough space in right margin for a legend
-plot(mod8.repro, mar=c(5.1, 7, 4.1, 15), 
-		type="cv", ci.type="none", Model=FALSE,
-		Line=list(col="blue", lwd=3), 
-		Points=list(pch=15, col="blue", cex=1.5),  
-		xlim=c(10, 450), ylim=c(0,10),
-		Xlabel=list(text="CA19-9, kU/L (LogScale) - 3 Patient Pools, 3 QC Materials",
-				cex=1.5), Title=NULL,
-		Ylabel=list(text="\% CV", cex=1.5),
-		Grid=NULL, Crit=NULL, log="x")
+plot(mod8.repro,
+  mar = c(5.1, 7, 4.1, 15),
+  type = "cv", ci.type = "none", Model = FALSE,
+  Line = list(col = "blue", lwd = 3),
+  Points = list(pch = 15, col = "blue", cex = 1.5),
+  xlim = c(10, 450), ylim = c(0, 10),
+  Xlabel = list(
+    text = "CA19-9, kU/L (LogScale) - 3 Patient Pools, 3 QC Materials",
+    cex = 1.5
+  ), Title = NULL,
+  Ylabel = list(text = "\% CV", cex = 1.5),
+  Grid = NULL, Crit = NULL, log = "x"
+)
 
 # add intermediate precision profile
-plot	(mod8.ip, type="cv", add=TRUE, ci.type="none",
-		Points=list(pch=16, col="deepskyblue", cex=1.5),
-		Line=list(col="deepskyblue", lwd=3), log="x")
+plot(mod8.ip,
+  type = "cv", add = TRUE, ci.type = "none",
+  Points = list(pch = 16, col = "deepskyblue", cex = 1.5),
+  Line = list(col = "deepskyblue", lwd = 3), log = "x"
+)
 
 # add repeatability precision profile
-plot(mod8.rep, type="cv", add=TRUE, ci.type="none",
-		Points=list(pch=17, col="darkorchid3", cex=1.5),
-		Line=list(col="darkorchid3", lwd=3), log="x")
+plot(mod8.rep,
+  type = "cv", add = TRUE, ci.type = "none",
+  Points = list(pch = 17, col = "darkorchid3", cex = 1.5),
+  Line = list(col = "darkorchid3", lwd = 3), log = "x"
+)
 
 # add legend to right margin
-legend_rm( x="center", pch=15:17, col=c("blue", "deepskyblue", "darkorchid3"),
-		cex=1.5, legend=c("Reproducibility", "Within-Lab Precision", "Repeatability"),
-		box.lty=0)
+legend("topright",
+  pch = 15:17, col = c("blue", "deepskyblue", "darkorchid3"),
+  cex = 1.5, legend = c("Reproducibility", "Within-Lab Precision", "Repeatability"),
+  box.lty = 0
+)
 
 # repeatability precision profile with some beautifications
-plot(mod8.rep, BG="darkgray", 
-		Points=list(pch=17, cex=1.5, col="blue"), Line=list(col="blue"),
-		Grid=list(x=seq(0, 400, 50), y=seq(0, 100, 10), col="white"),
-		Xlabel=list(cex=1.5, text="CA19-9 [U/mL]", col="blue"),
-		Ylabel=list(cex=1.5, text="Repeatability on Variance-Scale", col="blue"),
-		Crit=list(text.col="white", text.font=2, cex=1.25))
+plot(mod8.rep,
+  BG = "darkgray",
+  Points = list(pch = 17, cex = 1.5, col = "blue"), Line = list(col = "blue"),
+  Grid = list(x = seq(0, 400, 50), y = seq(0, 100, 10), col = "white"),
+  Xlabel = list(cex = 1.5, text = "CA19-9 [U/mL]", col = "blue"),
+  Ylabel = list(cex = 1.5, text = "Repeatability on Variance-Scale", col = "blue"),
+  Crit = list(text.col = "white", text.font = 2, cex = 1.25)
+)
 }
+
 }
 \seealso{
 \code{\link{fit_vfp}}, \code{\link{predict.VFP}}, \code{\link{predict_mean}}
 }
 \author{
 Andre Schuetzemeister \email{andre.schuetzeneister@roche.com}
+}
+\meta{
+Id: FUN102
+
+Compliance Risk: low
+
+Implementation Complexity: medium
+
+Test Scope: medium
 }

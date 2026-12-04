@@ -22,17 +22,27 @@ Transform list of VCA-object into VFP-matrix required for fitting.
 \donttest{
 library(VCA)
 data(VCAdata1)
-lst <- anovaVCA(y~(device+lot)/day/run, VCAdata1, by="sample")
-get_mat(lst)  # automatically selects 'total'
+lst <- anovaVCA(y ~ (device + lot) / day / run, VCAdata1, by = "sample")
+get_mat(lst) # automatically selects 'total'
 # pooled version of intermediate precision (error+run+day)
 get_mat(lst, 4:6)
 # only repeatability ('error')
 get_mat(lst, "error")
 # use remlVCA instead
-lst2 <- remlVCA(y~(device+lot)/day/run, VCAdata1, by="sample")
+lst2 <- remlVCA(y ~ (device + lot) / day / run, VCAdata1, by = "sample")
 get_mat(lst2)
 }
+
 }
 \author{
 Andre Schuetzenmeister \email{andre.schuetzenmeister@roche.com}
+}
+\meta{
+Id: FUN201
+
+Compliance Risk: low
+
+Implementation Complexity: low
+
+Test Scope: low
 }

@@ -14,7 +14,7 @@ legend_rm(
 )
 }
 \arguments{
-\item{x}{(character, numeric) either one of the character strings "center","bottomright", "bottom", "bottomleft", 
+\item{x}{(character, numeric) either one of the character strings "center","bottomright", "bottom", "bottomleft",
 "left", "topleft", "top", "topright", "right" or a numeric values specifying the X-coordinate in user
 coordinates}
 
@@ -35,23 +35,37 @@ margin, e.g. 'plot.VFP(....., mar=c(4,5,4,10))'.
 library(VCA)
 data(VCAdata1)
 # perform VCA-anaylsis
-lst <- anovaVCA(y~(device+lot)/day/run, VCAdata1, by="sample")
+lst <- anovaVCA(y ~ (device + lot) / day / run, VCAdata1, by = "sample")
 # transform list of VCA-objects into required matrix
-mat <- get_mat(lst)		# automatically selects "total"
+mat <- get_mat(lst) # automatically selects "total"
 mat
 
 # fit all 9 models batch-wise
-res <- fit_vfp(model.no=1:9, Data=mat)
+res <- fit_vfp(model.no = 1:9, Data = mat)
 
-plot(res, mar=c(5.1, 4.1, 4.1,15), Crit=NULL)
+plot(res, mar = c(5.1, 4.1, 4.1, 15), Crit = NULL)
 
-legend_rm(cex=1.25, text.font=10,
-	 legend=c(
+legend_rm(
+  cex = 1.25, text.font = 10,
+  legend = c(
     paste0("AIC:    ", signif(as.numeric(res$AIC["Model_6"]), 4)),
-	   paste0("Dev:    ", signif(as.numeric(res$Deviance["Model_6"]), 4)),
-    paste0("RSS:    ", signif(as.numeric(res$RSS["Model_6"]),4))))
+    paste0("Dev:    ", signif(as.numeric(res$Deviance["Model_6"]), 4)),
+    paste0("RSS:    ", signif(as.numeric(res$RSS["Model_6"]), 4))
+  )
+)
 }
+
+
 }
 \author{
 Andre Schuetzenmeister \email{andre.schuetzenmeister@roche.com}
+}
+\meta{
+Id: FUN204
+
+Compliance Risk: low
+
+Implementation Complexity: low
+
+Test Scope: low
 }

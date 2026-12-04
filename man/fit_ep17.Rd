@@ -24,7 +24,7 @@ degrees of freedom (edf) part in the AIC formula.}
 }
 \value{
 (list) with items "x" and "y" as provided, and "x.out" and "y.out"
-         representing X- and Y-coordiantes of fitted values for plotting
+representing X- and Y-coordiantes of fitted values for plotting
 }
 \description{
 This function fits the model proposed in CLSI EP17 by log-transforming
@@ -33,8 +33,8 @@ More specifically CV = A * Conc^B, where Conc = mean concentration of a sample a
 on the percent-scale, is fitted by ordinary least squares (OLS) estimation of
 log(CV) = A + B * log(Conc). Fitted values are subsequently back-transformed
 using formula cv = exp(a) * C^b, where cv, a and b represent estimates of CV, A and B.
-Therefore, this model does not fall within the same class as models 1 to 9, 
-although the predictor function is identical to that of model 9. This also has 
+Therefore, this model does not fall within the same class as models 1 to 9,
+although the predictor function is identical to that of model 9. This also has
 the consequence that regression statistics, like AIC or deviance, are not directly
 comparable to those of models 1 to 9.
 }
@@ -48,25 +48,42 @@ used to fit this model than indicated by the number of residuals.
 \donttest{
 # data from appendix D of CLSI EP17-A2 (pg. 54)
 EP17.dat <- data.frame(
- Lot=c(rep("Lot1", 9), rep("Lot2", 9)),
-	Mean=c(	0.04, 0.053, 0.08, 0.111, 0.137, 0.164, 0.19, 0.214, 0.245,
-			0.041, 0.047, 0.077, 0.106, 0.136, 0.159, 0.182, 0.205, 0.234),
-	CV=c(40.2, 29.6, 19.5, 15.1, 10.0, 7.4, 6.0, 7.5, 5.4,
-		 44.1, 28.8, 15.1, 17.8, 11.4, 9.2, 8.4, 7.8, 6.2),
- SD=c(0.016, 0.016, 0.016, 0.017, 0.014, 0.012, 0.011, 0.016, 0.013,
-		 0.018, 0.014, 0.012, 0.019, 0.016, 0.015, 0.015, 0.016, 0.014),
- DF=rep(1, 18)
+  Lot = c(rep("Lot1", 9), rep("Lot2", 9)),
+  Mean = c(
+    0.04, 0.053, 0.08, 0.111, 0.137, 0.164, 0.19, 0.214, 0.245,
+    0.041, 0.047, 0.077, 0.106, 0.136, 0.159, 0.182, 0.205, 0.234
+  ),
+  CV = c(
+    40.2, 29.6, 19.5, 15.1, 10.0, 7.4, 6.0, 7.5, 5.4,
+    44.1, 28.8, 15.1, 17.8, 11.4, 9.2, 8.4, 7.8, 6.2
+  ),
+  SD = c(
+    0.016, 0.016, 0.016, 0.017, 0.014, 0.012, 0.011, 0.016, 0.013,
+    0.018, 0.014, 0.012, 0.019, 0.016, 0.015, 0.015, 0.016, 0.014
+  ),
+  DF = rep(1, 18)
 )
 
 EP17.dat$VC <- EP17.dat$SD^2
 
-lot1 <- subset(EP17.dat, Lot=="Lot1")
-lot2 <- subset(EP17.dat, Lot=="Lot2")
+lot1 <- subset(EP17.dat, Lot == "Lot1")
+lot2 <- subset(EP17.dat, Lot == "Lot2")
 
 # function fit_ep17 is not exported, use package namesspace in call
-fit.lot1 <- VFP:::fit_ep17(x=lot1$Mean, y=lot1$CV, typeY="cv", DF=lot1$DF)
+fit.lot1 <- VFP:::fit_ep17(x = lot1$Mean, y = lot1$CV, typeY = "cv", DF = lot1$DF)
 }
+
 }
 \author{
 Andre Schuetzenmeister \email{andre.schuetzenmeister@roche.com}
+}
+\keyword{internal}
+\meta{
+Id: FUN418
+
+Compliance Risk: low
+
+Implementation Complexity: low
+
+Test Scope: low
 }

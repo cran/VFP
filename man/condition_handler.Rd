@@ -14,9 +14,10 @@ condition_handler(expr, file = NULL)
 shall be written}
 }
 \value{
-(list) with element "result", "status" (0 = no warnings, no errors), 1 = warnings
-			were caught, 2 = errors were caught no result generated, "warnings", "errors", 
-			"messages"
+\if{html}{\out{<div class="sourceCode">}}\preformatted{(list) with element "result", "status" (0 = no warnings, no errors), 1 = warnings
+		were caught, 2 = errors were caught no result generated, "warnings", "errors",
+		"messages"
+}\if{html}{\out{</div>}}
 }
 \description{
 Function is intented to wrap expressions provided and catching
@@ -25,11 +26,25 @@ errors, warnings, and messages.
 }
 \examples{
 condition_handler(warning("This is a warning!"))
-f <- function(expr){warning("This a warning!"); eval(expr)}
-condition_handler(f(1/2))
+f <- function(expr) {
+  warning("This a warning!")
+  eval(expr)
+}
+condition_handler(f(1 / 2))
 condition_handler(stop("This is an error!"))
-condition_handler(1/"a")
+condition_handler(1 / "a")
+
 }
 \author{
 Andre Schuetzenmeister \email{andre.schuetzenmeister@roche.com}
+}
+\keyword{internal}
+\meta{
+Id: FUN421
+
+Compliance Risk: low
+
+Implementation Complexity: low
+
+Test Scope: low
 }

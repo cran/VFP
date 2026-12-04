@@ -4,7 +4,7 @@
 \alias{get_model}
 \title{Select the Best Fitting Model.}
 \usage{
-get_model(object, model.no = NULL, cpx = NULL)
+get_model(object, model.no = NULL, cpx = NULL, force.gnm = FALSE)
 }
 \arguments{
 \item{object}{(object) of class "VFP"}
@@ -12,9 +12,9 @@ get_model(object, model.no = NULL, cpx = NULL)
 \item{model.no}{(integer) specifying a fitted model stored in 'object'}
 
 \item{cpx}{(integer) vector specifying the order of complexity
-   used to select the less complex model when multiple, 
+used to select the less complex model when multiple,
 identical AIC values occur, taken from the fitted object
-   or c(1, 2, 3, 9, 5, 4, 7, 6, 8) is used if not specified}
+or c(1, 2, 3, 9, 5, 4, 7, 6, 8) is used if not specified}
 }
 \value{
 (integer) index of selected model in 'object$Models' or 'object$AIC'
@@ -28,12 +28,23 @@ have the same AIC the one with the lowes complexity will be chosen.
 \donttest{
 library(VCA)
 data(VCAdata1)
-lst <- anovaVCA(y~(device+lot)/day/run, VCAdata1, by="sample")
-mat <- get_mat(lst)		# automatically selects "total"
-res <- fit_vfp(model.no=1:9, Data=mat)
+lst <- anovaVCA(y ~ (device + lot) / day / run, VCAdata1, by = "sample")
+mat <- get_mat(lst) # automatically selects "total"
+res <- fit_vfp(model.no = 1:9, Data = mat)
 get_model(res)
 }
+
 }
 \author{
 Andre Schuetzenmeister \email{andre.schuetzenmeister@roche.com}
+}
+\keyword{internal}
+\meta{
+Id: FUN416
+
+Compliance Risk: low
+
+Implementation Complexity: low
+
+Test Scope: low
 }

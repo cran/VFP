@@ -11,7 +11,7 @@ get_mon(x)
 }
 \value{
 1 if monotonically increasing, -1 if monotonically decreasing, otherwise,
-        a vector of 1 or -1 indicating increasing or decreasing status
+a vector of 1 or -1 indicating increasing or decreasing status
 }
 \description{
 Determine Monotony of Vector.
@@ -19,11 +19,22 @@ Determine Monotony of Vector.
 \examples{
 x1 <- seq(-1, 1, .1)
 x2 <- seq(1, -1, -.1)
-y <- x1^2 / 2 + x1/3 - 5
+y <- x1^2 / 2 + x1 / 3 - 5
 get_mon(x1)
 get_mon(x2)
 get_mon(y)
+
 }
 \author{
 Andre Schuetzenmeister \email{andre.schuetzenmeister@roche.com}
+}
+\keyword{internal}
+\meta{
+Id: FUN417
+
+Compliance Risk: low
+
+Implementation Complexity: low
+
+Test Scope: low
 }

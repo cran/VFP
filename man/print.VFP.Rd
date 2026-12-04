@@ -9,8 +9,8 @@
 \arguments{
 \item{x}{(object) of class 'VFP'}
 
-\item{model.no}{(integer) specifying a fitted model in 'x', if NULL 
-the best fitting model will be printed, i.e. the one 
+\item{model.no}{(integer) specifying a fitted model in 'x', if NULL
+the best fitting model will be printed, i.e. the one
 with min(AIC)}
 
 \item{digits}{(integer) number of significant digits}
@@ -24,7 +24,7 @@ Print Objects of Class 'VFP'
 \donttest{
 library(VCA)
 data(CA19_9)
-fits.CA19_9 <- anovaVCA(result~site/day, CA19_9, by="sample")
+fits.CA19_9 <- anovaVCA(result ~ site / day, CA19_9, by = "sample")
 # extract repeatability
 mat.CA19_9 <- get_mat(fits.CA19_9, "error")
 res.CA19_9 <- fit_vfp(mat.CA19_9, 1:9)
@@ -33,4 +33,13 @@ res.CA19_9
 }
 \author{
 Andre Schuetzenmeister \email{andre.schuetzenmeister@roche.com}
+}
+\meta{
+Id: FUN103
+
+Compliance Risk: low
+
+Implementation Complexity: low
+
+Test Scope: low
 }

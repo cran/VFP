@@ -60,11 +60,11 @@ specified directly. Note that column "col.var" must
 nevertheless be set and existing}
 
 \item{col.cv}{(character) string (optional) specifying a column/
-  variable in 'Data' containing the CV-values, if
-  missing, first 'col.sd' is checked, if missing
-  'col.var' used to derive per-sample CV-values.
+variable in 'Data' containing the CV-values, if
+missing, first 'col.sd' is checked, if missing
+'col.var' used to derive per-sample CV-values.
 Note that column "col.var" must nevertheless be set
-  and existing}
+and existing}
 
 \item{minVC}{(numeric) value assigned to variances being equal to
 zero, defaults to NA, which results in removing
@@ -72,10 +72,10 @@ these observations; could also be set to the smallest
 possible positive double (\code{.Machine$double.eps})}
 
 \item{cpx}{(integer) vector specifying the order of complexity
-   used to select the less complex model when multiple, 
+used to select the less complex model when multiple,
 identical AIC values occur. This will be relevant when
-   no specific model is selected and the best fitting model
-   shall be used.}
+no specific model is selected and the best fitting model
+shall be used.}
 
 \item{...}{additional parameters passed forward, e.g. 'vc' of
 function \code{\link{get_mat}} for selecting a
@@ -107,23 +107,23 @@ respective degrees of freedom. Provided data must contain at least three
 columns with this information. There are following variance-functions
 covered: \cr
 \describe{
-  \item{constant variance}{ \eqn{sigma^2}}
-  \item{constant CV}{\eqn{ sigma^2 = beta_1*u^2 }}
-  \item{mixed constant, proportional variance}{
-		\eqn{sigma^2 = beta_1+beta_2*u^2}}
-  \item{constrained power model, constant exponent}{
-		\eqn{sigma^2 = (beta_1+beta_2*u)^K}}
-  \item{alternative constrained power model}{
-			\eqn{sigma^2 = beta_1+beta_2*u^K}}
-  \item{alternative unconstrained power model for VF's with a minimum}{
-		\eqn{sigma^2 = beta_1+beta_2*u+beta_3*u^J}}
-  \item{alternative unconstrained power model}{
-		\eqn{sigma^2 = beta_1+beta_2*u^J}}
-  \item{unconstrained power model (default model of Sadler)}{
-		\eqn{sigma^2 = (beta_1 + beta_2 * u)^J}}
-  \item{CLSI EP17 similar model}{ \eqn{sigma^2 = beta_1 * u^J}}
-  \item{Exact CLSI EP17 model (fitted by linear regression on logarithmic
-		scale)}{ \eqn{cv = beta_1 * u^J}}
+\item{constant variance}{ \eqn{sigma^2}}
+\item{constant CV}{\eqn{ sigma^2 = beta_1*u^2 }}
+\item{mixed constant, proportional variance}{
+\eqn{sigma^2 = beta_1+beta_2*u^2}}
+\item{constrained power model, constant exponent}{
+\eqn{sigma^2 = (beta_1+beta_2*u)^K}}
+\item{alternative constrained power model}{
+\eqn{sigma^2 = beta_1+beta_2*u^K}}
+\item{alternative unconstrained power model for VF's with a minimum}{
+\eqn{sigma^2 = beta_1+beta_2*u+beta_3*u^J}}
+\item{alternative unconstrained power model}{
+\eqn{sigma^2 = beta_1+beta_2*u^J}}
+\item{unconstrained power model (default model of Sadler)}{
+\eqn{sigma^2 = (beta_1 + beta_2 * u)^J}}
+\item{CLSI EP17 similar model}{ \eqn{sigma^2 = beta_1 * u^J}}
+\item{Exact CLSI EP17 model (fitted by linear regression on logarithmic
+scale)}{ \eqn{cv = beta_1 * u^J}}
 }
 Fitting all ten models is somehow redundant if constant 'C' is chosen to be
 equal to 2, since models 3 and 5 are equivalent and these are constrained
@@ -152,7 +152,7 @@ to derive concentrations at which a predefined variability is reached,
 which is sometimes referred to as #' "functional sensitivity" and/or
 "limit of quantitation" (LoQ). Funtion \code{\link{predict_mean}} returns
 the fitted value #' at which a user-defined variance ("vc"), SD or CV is
-reached with its corresponding 100(1-alpha)\% CI derived from the CI of
+reached with its corresponding 100(1-alpha) percent CI derived from the CI of
 the fitted model. The plotting method for objects of class 'VFP' can
 automatically add this information to a plot using arguments 'Prediction'
 and 'Pred.CI' (see \code{\link{plot.VFP}} for details. Function
@@ -170,9 +170,9 @@ estimated. Therefore, no confidence-intervals will be available downstream.
 library(VCA)
 data(VCAdata1)
 # perform VCA-anaylsis
-lst <- anovaVCA(y~(device+lot)/day/run, VCAdata1, by = "sample")
+lst <- anovaVCA(y ~ (device + lot) / day / run, VCAdata1, by = "sample")
 # transform list of VCA-objects into required matrix
-mat <- get_mat(lst)    # automatically selects "total"
+mat <- get_mat(lst) # automatically selects "total"
 mat
 
 # fit all 9 models batch-wise
@@ -185,16 +185,20 @@ res2 <- fit_vfp(lst, 1:9)
 # plot best-fitting model
 plot(res)
 plot(res, type = "cv")
-plot(res, type = "cv", ci.type = "lines", ci.col = "red",
-    	Grid = list(col = "wheat"),
-		Points = list(pch = 2, lwd = 2, col = "black"))
+plot(res,
+  type = "cv", ci.type = "lines", ci.col = "red",
+  Grid = list(col = "wheat"),
+  Points = list(pch = 2, lwd = 2, col = "black")
+)
 
 # now derive concentation at which a specific reproducibility-
-# imprecision of 10\\% is reached and add this to the plot
-pred <- plot(res, type = "cv", ci.type = "band",
-        ci.col = as_rgb("red", .25), Grid = list(col = "orange"),
-        Points = list(pch = 2, lwd = 2, col = "black"),
-        Prediction = list(y = 10, col = "red"), Pred.CI = TRUE)
+# imprecision of 10 percent is reached and add this to the plot
+pred <- plot(res,
+  type = "cv", ci.type = "band",
+  ci.col = adjustcolor("red", alpha.f = .25), Grid = list(col = "orange"),
+  Points = list(pch = 2, lwd = 2, col = "black"),
+  Prediction = list(y = 10, col = "red"), Pred.CI = TRUE
+)
 
 # (invisibly) returned object contains all relevant information
 pred
@@ -214,10 +218,10 @@ plot(res.err)
 data(CA19_9)
 
 # fit reproducibility model to data
-fits.CA19_9 <- anovaVCA(result~site/day, CA19_9, by = "sample")
+fits.CA19_9 <- anovaVCA(result ~ site / day, CA19_9, by = "sample")
 
 # fit within-laboratory-model treating site as fixed effect
-fits.ip.CA19_9 <- anovaMM(result~site/(day), CA19_9, by = "sample")
+fits.ip.CA19_9 <- anovaMM(result ~ site / (day), CA19_9, by = "sample")
 
 # the variability "between-site" is not part of "total"
 fits.ip.CA19_9[[1]]
@@ -234,44 +238,66 @@ ip.CA19_9 <- get_mat(fits.ip.CA19_9, "total")
 
 # fit model (a+bX)^C (model 8) to all three matrices
 
-mod8.repro   <- fit_vfp(repro.CA19_9, 8)
-mod8.ip    <- fit_vfp(ip.CA19_9, 8)
-mod8.rep    <- fit_vfp(rep.CA19_9, 8)
+mod8.repro <- fit_vfp(repro.CA19_9, 8)
+mod8.ip <- fit_vfp(ip.CA19_9, 8)
+mod8.rep <- fit_vfp(rep.CA19_9, 8)
 
 # plot reproducibility precision profile first
 # leave enough space in right margin for a legend
-plot(mod8.repro, mar = c(5.1, 7, 4.1, 15),
-    type = "cv", ci.type = "none", Model = FALSE,
-    Line = list(col = "blue", lwd = 3),
-    Points = list(pch = 15, col = "blue", cex = 1.5),
-    xlim = c(10, 450), ylim = c(0, 10),
-    Xlabel = list(text = "CA19-9, kU/L (LogScale) - 3 Patient Pools,
+plot(mod8.repro,
+  mar = c(5.1, 7, 4.1, 15),
+  type = "cv", ci.type = "none", Model = FALSE,
+  Line = list(col = "blue", lwd = 3),
+  Points = list(pch = 15, col = "blue", cex = 1.5),
+  xlim = c(10, 450), ylim = c(0, 10),
+  Xlabel = list(
+    text = "CA19-9, kU/L (LogScale) - 3 Patient Pools,
 					 3 QC Materials",
-        cex = 1.5), Title = NULL,
-    Ylabel = list(text = "\% CV", cex = 1.5),
-    Grid = NULL, Crit = NULL, log = "x")
+    cex = 1.5
+  ), Title = NULL,
+  Ylabel = list(text = "\% CV", cex = 1.5),
+  Grid = NULL, Crit = NULL, log = "x"
+)
 
 # add intermediate precision profile
-plot  (mod8.ip, type = "cv", add = TRUE, ci.type = "none",
-    Points = list(pch = 16, col = "deepskyblue", cex = 1.5),
-    Line = list(col = "deepskyblue", lwd = 3), log = "x")
+plot(mod8.ip,
+  type = "cv", add = TRUE, ci.type = "none",
+  Points = list(pch = 16, col = "deepskyblue", cex = 1.5),
+  Line = list(col = "deepskyblue", lwd = 3), log = "x"
+)
 
 # add repeatability precision profile
-plot( mod8.rep, type = "cv", add = TRUE, ci.type = "none",
-    Points = list(pch = 17, col = "darkorchid3", cex = 1.5),
-    Line = list(col = "darkorchid3", lwd = 3), log = "x")
+plot(mod8.rep,
+  type = "cv", add = TRUE, ci.type = "none",
+  Points = list(pch = 17, col = "darkorchid3", cex = 1.5),
+  Line = list(col = "darkorchid3", lwd = 3), log = "x"
+)
 
 # add legend to right margin
-legend_rm(x = "center", pch = 15:17, col = c("blue", "deepskyblue",
-		"darkorchid3"), cex = 1.5, legend = c("Reproducibility",
-		"Within-Lab Precision", "Repeatability"), box.lty = 0)
-#' }
+legend("topright", pch = 15:17, col = c(
+  "blue", "deepskyblue",
+  "darkorchid3"
+), cex = 1.5, legend = c(
+  "Reproducibility",
+  "Within-Lab Precision", "Repeatability"
+), box.lty = 0)
+#'
+}
 }
 \seealso{
 \code{\link{plot.VFP}}, \code{\link{predict.VFP}},
-			\code{\link{predict_mean}}
+\code{\link{predict_mean}}
 }
 \author{
 Florian Dufey \email{florian.dufey@roche.com},
-      Andre Schuetzenmeister \email{andre.schuetzenmeister@roche.com}
+Andre Schuetzenmeister \email{andre.schuetzenmeister@roche.com}
+}
+\meta{
+Id: FUN101
+
+Compliance Risk: low
+
+Implementation Complexity: high
+
+Test Scope: high
 }

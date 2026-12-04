@@ -1,5 +1,5 @@
 ## ----global_options, echo=FALSE, eval=TRUE------------------------------------
-knitr::opts_chunk$set(fig.width=10, fig.height=7, fig.align='center', 
+knitr::opts_chunk$set(fig.width=10, fig.height=7, fig.align='center',
 		              fig.path='figures/', echo=TRUE, eval=TRUE, warning=FALSE,
 					  message=FALSE)
 
@@ -55,7 +55,7 @@ tot.m1
 
 ## ----fit_VFP_model_3, echo=TRUE-----------------------------------------------
  tot.all <- fit_vfp(mat.total, 1:9)
- # 'summary' presents more details for multi-model objects 
+ # 'summary' presents more details for multi-model objects
  summary(tot.all)
 
 ## ----plot_VFP_model_VC, echo=TRUE---------------------------------------------
@@ -67,14 +67,14 @@ plot(tot.all)
 plot(tot.all, model.no = 7, type = "cv", ylim = c(0, 10))
 
 ## ----CLSI_EP05_Example_1, echo=TRUE-------------------------------------------
-plot(	tot.all, model.no = 8, mar = c(5.1, 5, 4.1, 8), 
+plot(	tot.all, model.no = 8, mar = c(5.1, 5, 4.1, 8),
 		type = "cv", ci.type = "none", Model = FALSE,
-		Line = list(col = "blue", lwd = 3), 
-		Points = list(pch = 15, col = "blue", cex = 1.5),  
+		Line = list(col = "blue", lwd = 3),
+		Points = list(pch = 15, col = "blue", cex = 1.5),
 		xlim = c(10, 450), ylim = c(0,10),
 		Xlabel = list(
 			text = "CA19-9, kU/L (LogScale) - 3 Patient Pools, 3 QC Materials",
-			cex = 1.25), 
+			cex = 1.25),
 	    Title = NULL,
 		Ylabel = list(text = "% CV", cex = 1.25, line = 3),
 		Grid = NULL, Crit = NULL, log = "x")
@@ -101,12 +101,12 @@ legend_rm( x = "center", pch = 15:17, col = c("blue", "deepskyblue", "darkorchid
 		box.lty = 0)
 
 ## ----CLSI_EP05_Example_2, echo=TRUE-------------------------------------------
-plot(mod8.rep, BG = "darkgray", 
+plot(mod8.rep, BG = "darkgray",
 		Points = list(pch = 17, cex = 1.5, col = "blue"), Line = list(col = "blue"),
 		Grid = list(x = seq(0, 450, 50), y = seq(0, 110, 10), col = "white"),
 		Xlabel = list(cex = 1.5, text = "CA19-9 [U/mL]", col = "blue"),
 		Ylabel = list(cex = 1.5, text = "Repeatability on Variance-Scale", col = "blue"),
-		Crit = NULL)		
+		Crit = NULL)
 
 ## ----beautified_with_prediction_1, echo=TRUE----------------------------------
 plot(mod8.rep, type = "cv", ylim = c(0, 8), Prediction = 5)
@@ -116,7 +116,7 @@ plot(mod8.rep, type = "cv", ylim = c(0, 8), xlim = c(0, 100), Prediction = 5,
 	 Pred.CI = TRUE)
 
 ## ----beautified_with_prediction_3, echo=TRUE----------------------------------
-plot(mod8.rep, type = "cv", ylim = c(0, 8), xlim = c(0, 100), 
+plot(mod8.rep, type = "cv", ylim = c(0, 8), xlim = c(0, 100),
 	 Prediction = list(x = 50), Pred.CI = TRUE)
 
 ## ----deriveCx_examples_1, echo=TRUE-------------------------------------------
@@ -129,8 +129,8 @@ derive_cx(mod8.rep, cutoff = 40, start = 35, Cx = 0.05, plot = TRUE)
 derive_cx(mod8.rep, cutoff = 40, start = 35, Cx = 0.95, plot = TRUE)
 
 ## ----deriveCx_examples_4, echo=TRUE-------------------------------------------
-res <- precision_plot(mod8.rep, cutoff = c(35, 40), prob = c(.05, .95), 
-		              alpha2 = .5) 
+res <- precision_plot(mod8.rep, cutoff = c(35, 40), prob = c(.05, .95),
+		              alpha2 = .5)
 
 ## ----deriveCx_examples_5, echo = TRUE-----------------------------------------
 print(str(res))

@@ -9,7 +9,7 @@
 \arguments{
 \item{object}{(object) of class "VFP"}
 
-\item{model.no}{(integer) specifying one of models 1:10, must be one of the 
+\item{model.no}{(integer) specifying one of models 1:10, must be one of the
 fitted models}
 
 \item{...}{additional parameters passed forward}
@@ -24,13 +24,23 @@ Extract Model-Coefficients from VFP-Objects.
 \donttest{
 library(VCA)
 data(VCAdata1)
-lst <- anovaVCA(y~(device+lot)/day/run, VCAdata1, by="sample")
-mat <- get_mat(lst)		# automatically selects "total"
-res <- fit_vfp(model.no=1:9, Data=mat)
+lst <- anovaVCA(y ~ (device + lot) / day / run, VCAdata1, by = "sample")
+mat <- get_mat(lst) # automatically selects "total"
+res <- fit_vfp(model.no = 1:9, Data = mat)
 coef(res)
 }
 }
 \author{
-Andre Schuetzenmeister \email{andre.schuetzenmeister@roche.com}
-			Florian Dufey \email{florian.dufey@roche.com}
+\if{html}{\out{<div class="sourceCode">}}\preformatted{Andre Schuetzenmeister \email{andre.schuetzenmeister@roche.com}
+		Florian Dufey \email{florian.dufey@roche.com}
+}\if{html}{\out{</div>}}
+}
+\meta{
+Id: FUN105
+
+Compliance Risk: low
+
+Implementation Complexity: low
+
+Test Scope: low
 }

@@ -16,3 +16,13 @@ powfun8(x, C, signJ)
 \description{
 Internal Function Model 8.
 }
+\keyword{internal}
+\meta{
+Id: FUN435
+
+Compliance Risk: low
+
+Implementation Complexity: low
+
+Test Scope: low
+}

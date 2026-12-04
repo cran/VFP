@@ -19,13 +19,13 @@ predict_mean(
 \arguments{
 \item{obj}{(object) of class 'VFP'}
 
-\item{type}{(character) "vc" = variance, "sd" = standard deviation = sqrt(variance), 
+\item{type}{(character) "vc" = variance, "sd" = standard deviation = sqrt(variance),
 "cv" = coefficient of variation}
 
 \item{model.no}{(integer) specifying which model to use in case 'obj' represents multiple
 fitted models}
 
-\item{alpha}{(numeric) value specifying the 100x(1-alpha)\% confidence interval for the 
+\item{alpha}{(numeric) value specifying the 100x(1-alpha) percent confidence interval for the
 predicted value(s)}
 
 \item{newdata}{(numeric) values representing variability-values on a specific scale ('type')}
@@ -42,7 +42,7 @@ time can be minimized to 1/3 leaving out runs of the bisection-algorithm for LCL
 }
 \value{
 (data.frame) with variables "Mean" (X-value), "VC", "SD" or "CV" depending on 'type',
-			"Diff" the difference to the specified Y-value, "LCL" and "UCL" as limits of the 100x(1-alpha)\% CI.
+"Diff" the difference to the specified Y-value, "LCL" and "UCL" as limits of the 100x(1-alpha) percent CI.
 }
 \description{
 For given variability-values (Y-axis) on one of three scales (see 'type'), those values on
@@ -51,7 +51,7 @@ the X-axis are determined which give fitted values equal to the specification.
 \details{
 This is achieved using a bisection algorithm which converges according to the specified tolerance 'tol'.
 In case of 'type="cv"', i.e. if specified Y-values are coefficients of variation, these are interpreted
-as percentages (15 = 15\%).
+as percentages (15 = 15 percent).
 }
 \examples{
 \donttest{
@@ -59,7 +59,7 @@ as percentages (15 = 15\%).
 # perform variance component analyses first
 library(VCA)
 data(CA19_9)
-fits.CA19_9 <- anovaVCA(result~site/day, CA19_9, by="sample")
+fits.CA19_9 <- anovaVCA(result ~ site / day, CA19_9, by = "sample")
 
 # extract repeatability
 mat.CA19_9 <- get_mat(fits.CA19_9, "error")
@@ -67,18 +67,30 @@ res.CA19_9 <- fit_vfp(mat.CA19_9, 1:9)
 summary(res.CA19_9)
 print(res.CA19_9)
 
-# predict CA19_9-concentration with 5\\% CV
-predict_mean(res.CA19_9, newdata=5) 
+# predict CA19_9-concentration with 5 percent CV
+predict_mean(res.CA19_9, newdata = 5)
 
 # this is used in function plot.VFP as well
-plot(res.CA19_9, Prediction=list(y=5), type="cv")
-plot(res.CA19_9, Prediction=list(y=5), type="cv", 
-		xlim=c(0, 80), ylim=c(0, 10))
+plot(res.CA19_9, Prediction = list(y = 5), type = "cv")
+plot(res.CA19_9,
+  Prediction = list(y = 5), type = "cv",
+  xlim = c(0, 80), ylim = c(0, 10)
+)
 }
+
 }
 \seealso{
 \code{\link{fit_vfp}}, \code{\link{predict.VFP}}, \code{\link{plot.VFP}}
 }
 \author{
 Andre Schuetzenmeister \email{andre.schuetzenmeister@roche.com}
+}
+\meta{
+Id: FUN106
+
+Compliance Risk: low
+
+Implementation Complexity: high
+
+Test Scope: high
 }

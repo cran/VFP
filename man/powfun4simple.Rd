@@ -14,3 +14,13 @@ powfun4simple(x, potenz)
 \description{
 Internal Function Model 4.
 }
+\keyword{internal}
+\meta{
+Id: FUN428
+
+Compliance Risk: low
+
+Implementation Complexity: low
+
+Test Scope: low
+}
